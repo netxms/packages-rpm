@@ -169,6 +169,8 @@ chrpath --delete %{buildroot}%{_bindir}/nxagentd
 chrpath --delete %{buildroot}%{_bindir}/nxalarm
 chrpath --delete %{buildroot}%{_bindir}/nxap
 chrpath --delete %{buildroot}%{_bindir}/nxapush
+chrpath --delete %{buildroot}%{_bindir}/nxbacnet
+chrpath --delete %{buildroot}%{_bindir}/nxbundle
 chrpath --delete %{buildroot}%{_bindir}/nxcsum
 chrpath --delete %{buildroot}%{_bindir}/nxdbmgr
 chrpath --delete %{buildroot}%{_bindir}/nxdevcfg
@@ -235,6 +237,7 @@ shared between other packages.
 %{_bindir}/nxping
 %{_libdir}/libethernetip.so.*
 %{_libdir}/libnetxms.so.*
+%{_libdir}/libnxbacnet.so.*
 %{_libdir}/libnxclient.so.*
 %{_libdir}/libnxdb.so.*
 %{_libdir}/libnxnetconf.so.*
@@ -281,10 +284,12 @@ Most of the subagents which does not require additional dependences are included
 %{_libdir}/netxms/bind9.nsm
 %{_libdir}/netxms/dbquery.nsm
 %{_libdir}/netxms/devemu.nsm
+%{_libdir}/netxms/dnsmasq.nsm
 %{_libdir}/netxms/ds18x20.nsm
 %{_libdir}/netxms/entsoe.nsm
 %{_libdir}/netxms/filemgr.nsm
 %{_libdir}/netxms/gps.nsm
+%{_libdir}/netxms/kea.nsm
 %{_libdir}/netxms/linux.nsm
 %{_libdir}/netxms/lmsensors.nsm
 %{_libdir}/netxms/logwatch.nsm
@@ -541,6 +546,8 @@ fi
 %{_bindir}/nxaction
 %{_bindir}/nxadm
 %{_bindir}/nxap
+%{_bindir}/nxbacnet
+%{_bindir}/nxbundle
 %{_bindir}/nxdbmgr
 %{_bindir}/nxdownload
 %{_bindir}/nxethernetip
