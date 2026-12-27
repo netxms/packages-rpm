@@ -1,15 +1,15 @@
-.PHONY: all dist clean el8 el9 el10 fc43 fc44
+.PHONY: all dist clean el8 el9 el10 fc44 fc45
 
 TOPDIR := $(PWD)
 DOCKER := docker run --rm -v $(TOPDIR):/drone/src -w /drone/src
 
-DISTS := el8 el9 el10 fc43 fc44
+DISTS := el8 el9 el10 fc44 fc45
 
 IMAGE_el8  := ghcr.io/netxms/builder-rpm:epel8
 IMAGE_el9  := ghcr.io/netxms/builder-rpm:epel9
 IMAGE_el10 := ghcr.io/netxms/builder-rpm:epel10
-IMAGE_fc43 := ghcr.io/netxms/builder-rpm:fedora43
 IMAGE_fc44 := ghcr.io/netxms/builder-rpm:fedora44
+IMAGE_fc45 := ghcr.io/netxms/builder-rpm:fedora45
 
 all: dist $(DISTS)
 
