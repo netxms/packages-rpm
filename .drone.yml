@@ -55,7 +55,7 @@ steps:
       - rpmbuild --define "_topdir $(pwd)" --define "_builddir $(pwd)/BUILD-el9" -ba SPECS/netxms.spec
       - rm -rf BUILD-el9
     depends_on:
-      - make-dist
+      - build-ol8
   - name: build-ol10
     image: ghcr.io/netxms/builder-rpm:epel10
     volumes:
@@ -67,7 +67,7 @@ steps:
       - rpmbuild --define "_topdir $(pwd)" --define "_builddir $(pwd)/BUILD-el10" -ba SPECS/netxms.spec
       - rm -rf BUILD-el10
     depends_on:
-      - make-dist
+      - build-ol9
   - name: build-fedora44
     image: ghcr.io/netxms/builder-rpm:fedora44
     volumes:
@@ -91,7 +91,7 @@ steps:
       - rpmbuild --define "_topdir $(pwd)" --define "_builddir $(pwd)/BUILD-fc45" -ba SPECS/netxms.spec
       - rm -rf BUILD-fc45
     depends_on:
-      - make-dist
+      - build-fedora44
   - name: upload
     image: ghcr.io/alkk/drone-rsync:latest
     settings:
@@ -173,7 +173,7 @@ steps:
       - rpmbuild --define "_topdir $(pwd)" --define "_builddir $(pwd)/BUILD-el9" -ba SPECS/netxms.spec
       - rm -rf BUILD-el9
     depends_on:
-      - make-dist
+      - build-ol8
   - name: build-ol10
     image: ghcr.io/netxms/builder-rpm:epel10
     volumes:
@@ -185,7 +185,7 @@ steps:
       - rpmbuild --define "_topdir $(pwd)" --define "_builddir $(pwd)/BUILD-el10" -ba SPECS/netxms.spec
       - rm -rf BUILD-el10
     depends_on:
-      - make-dist
+      - build-ol9
   - name: build-fedora44
     image: ghcr.io/netxms/builder-rpm:fedora44
     volumes:
@@ -209,7 +209,7 @@ steps:
       - rpmbuild --define "_topdir $(pwd)" --define "_builddir $(pwd)/BUILD-fc45" -ba SPECS/netxms.spec
       - rm -rf BUILD-fc45
     depends_on:
-      - make-dist
+      - build-fedora44
   - name: upload
     image: ghcr.io/alkk/drone-rsync:latest
     settings:
@@ -259,6 +259,6 @@ depends_on:
 
 ---
 kind: signature
-hmac: d8b0c20dc49db007851dbbe3dac1a5e8a933ea1ccfa739b05dcfce0c8c20cbae
+hmac: d70c4e2d69ca87f25d2e75ae6188c6e53533b414ed23faf1e6bfb007fd4ebca4
 
 ...
